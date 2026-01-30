@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Naal & Hari</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#fff}
+
+/* COVER */
+.cover{
+  height:100vh;
+  background:url("cover.jpg") center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding:40px 20px 240px;
+  text-align:center;
+}
+
+/* ✅ COUNTDOWN – PAS DI ATAS LOGO ✉️ */
+.countdown{
+  color:#7b1e24;
+  font-weight:800;
+  transform: translateY(35px); /* ⬅️ INI PENGATUR NAIK TURUN */
+}
+
+.cd-angka{font-size:28px;letter-spacing:2px}
+.cd-label{display:flex;gap:25px;font-size:11px;justify-content:center}
+
+.surat{
+  font-size:40px;   /* 🔍 BESAR LOGO */
+  margin:18px 0;
+  color:purple;
+  transform: translateY(8px);
+}
+
+.btn-buka{
+  background:white;
+  color:#7b1e24;
+  padding:12px 32px;
+  border-radius:8px;
+  font-weight:600;
+  border:none;
+  transform: translateY(-15px);
+}
+
+/* ISI */
+#isi{display:none}
+.section img{width:100%;display:block}
+.section{position:relative}
+
+/* GMAPS */
+.btn-lokasi{
+  position:absolute;
+  bottom:7%;
+  left:50%;
+  transform:translateX(-50%);
+  width:40%;
+  height:6%;
+  background:rgba(0,0,0,0.001);
+}
+
+/* BUKU TAMU */
+.buku-tamu{
+  padding:30px 20px;
+  background:#fff5f6;
+}
+
+.buku-tamu h2{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  color:#7b1e24;
+  font-size:28px;
+  margin-bottom:6px;
+}
+
+.buku-tamu .sub-text{
+  text-align:center;
+  font-size:13px;
+  color:#8a4a4f;
+  margin-bottom:22px;
+}
+
+.judul-ucapan{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:#7b1e24;
+  margin-bottom:14px;
+}
+
+.stat{
+  display:flex;
+  justify-content:space-between;
+  background:white;
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:18px;
+  color:#7b1e24;
+  font-weight:600;
+}
+
+.form-tamu input,
+.form-tamu textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #d5a1a6;
+  font-size:14px;
+}
+
+.opsi-hadir{
+  display:flex;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.opsi-hadir button{
+  flex:1;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #7b1e24;
+  background:white;
+  color:#7b1e24;
+  font-weight:600;
+}
+
+.opsi-hadir button.active{
+  background:#7b1e24;
+  color:white;
+}
+
+.form-tamu button[type=submit]{
+  width:100%;
+  padding:12px;
+  background:#7b1e24;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:600;
+}
+
+.daftar-ucapan{
+  margin-top:20px;
+  max-height:180px; /* kira2 3 ucapan */
+  overflow-y:auto;
+}
+
+.ucapan{
+  background:white;
+  border-radius:8px;
+  padding:10px;
+  margin-bottom:8px;
+  font-size:13px;
+  color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<section class="cover" id="cover">
+  <div class="countdown">
+    <div class="cd-angka">
+      <span id="hari">00</span> :
+      <span id="jam">00</span> :
+      <span id="menit">00</span> :
+      <span id="detik">00</span>
+    </div>
+    <div class="cd-label">
+      <div>Hari</div><div>Jam</div><div>Menit</div><div>Detik</div>
+    </div>
+  </div>
+
+  <div class="surat">✉️</div>
+  <button class="btn-buka" onclick="bukaUndangan()">Buka Undangan</button>
+</section>
+
+<!-- ISI -->
+<section id="isi">
+  <div class="section"><img src="isi1.jpg"></div>
+  <div class="section"><img src="isi2.jpg"></div>
+
+  <div class="section">
+    <img src="isi3.jpg">
+    <a class="btn-lokasi" target="_blank"
+       href="https://maps.app.goo.gl/G6wtXs3DWFgLVf2v9"></a>
+  </div>
+
+  <div class="section"><img src="isi4.jpg"></div>
+  <div class="section"><img src="isi5.jpg"></div>
+
+  <div class="buku-tamu">
+
+  <h2>Buku Tamu</h2>
+  <div class="sub-text">Silahkan isi buku tamu</div>
+
+  <div class="judul-ucapan">Ucapan dan Doa</div>
+
+  <div class="stat">
+    <div>Hadir: <span id="hadir">0</span></div>
+    <div>Tidak Hadir: <span id="tidak">0</span></div>
+  </div>
+
+  <form class="form-tamu" onsubmit="kirimUcapan(event)">
+    <input id="nama" placeholder="Nama" required>
+    <textarea id="pesan" placeholder="Ucapan & Doa" required></textarea>
+
+    <div class="opsi-hadir">
+      <button type="button" id="btn-hadir" onclick="pilihStatus('hadir')">Hadir</button>
+      <button type="button" id="btn-tidak" onclick="pilihStatus('tidak')">Tidak Hadir</button>
+    </div>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <div class="daftar-ucapan" id="daftar-ucapan"></div>
+
+</div>
+
+  <div class="section"><img src="isi6.jpg"></div>
+</section>
+
+<script>
+const elHari=document.getElementById("hari"),
+      elJam=document.getElementById("jam"),
+      elMenit=document.getElementById("menit"),
+      elDetik=document.getElementById("detik"),
+      cover=document.getElementById("cover"),
+      isi=document.getElementById("isi"),
+      musik=document.getElementById("musik");
+
+const target=new Date("2026-02-07T00:00:00").getTime();
+
+function updateCountdown(){
+  const now=Date.now();
+  const sisa=target-now;
+  if(sisa<=0) return;
+
+  elHari.innerText=Math.floor(sisa/86400000);
+  elJam.innerText=Math.floor((sisa%86400000)/3600000);
+  elMenit.innerText=Math.floor((sisa%3600000)/60000);
+  elDetik.innerText=Math.floor((sisa%60000)/1000);
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function bukaUndangan(){
+  cover.style.display="none";
+  isi.style.display="block";
+  musik.currentTime=0;
+  musik.play().catch(()=>{});
+}
+
+let statusHadir="hadir";
+document.getElementById("btn-hadir").classList.add("active");
+
+function pilihStatus(s){
+  statusHadir=s;
+  document.getElementById("btn-hadir").classList.remove("active");
+  document.getElementById("btn-tidak").classList.remove("active");
+  document.getElementById(s==="hadir"?"btn-hadir":"btn-tidak").classList.add("active");
+}
+
+function kirimUcapan(e){
+  e.preventDefault();
+  const data=JSON.parse(localStorage.getItem("ucapan"))||[];
+  data.unshift({nama:nama.value,pesan:pesan.value,status:statusHadir});
+  localStorage.setItem("ucapan",JSON.stringify(data));
+  e.target.reset();
+  pilihStatus("hadir");
+  tampilUcapan();
+}
+
+function tampilUcapan(){
+  const data=JSON.parse(localStorage.getItem("ucapan"))||[];
+  let h=0,t=0,html="";
+  data.forEach(d=>{
+    d.status==="hadir"?h++:t++;
+    html+=`<div class="ucapan"><b>${d.nama}</b><br>${d.pesan}</div>`;
+  });
+  document.getElementById("hadir").innerText=h;
+  document.getElementById("tidak").innerText=t;
+  document.getElementById("daftar-ucapan").innerHTML=html;
+}
+function tampilUcapan(){
+  const data=JSON.parse(localStorage.getItem("ucapan"))||[];
+  let h=0,t=0,html="";
+  data.forEach(d=>{
+    d.status==="hadir"?h++:t++;
+    html+=`<div class="ucapan"><b>${d.nama}</b><br>${d.pesan}</div>`;
+  });
+  document.getElementById("hadir").innerText=h;
+  document.getElementById("tidak").innerText=t;
+  document.getElementById("daftar-ucapan").innerHTML=html;
+}
+
+tampilUcapan();
+
+</script>
+
+</body>
+</html>
